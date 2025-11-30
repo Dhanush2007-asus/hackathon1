@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tribal Handicrafts Platform</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f7f7f7;
+}
+
+header {
+    background: #5a3825;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 10px;
+}
+nav a {
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+nav a:hover {
+    background: #3e2518;
+}
+
+section {
+    display: none;
+    padding: 20px;
+}
+
+/* Home Section */
+#home {
+    display: block;
+    background: url('front image.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    width: 100%;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+#home h1 {
+    font-size: 2.5rem;
+    margin: 0 20px 20px 20px;
+}
+#home p {
+    font-size: 1.2rem;
+    margin: 0 20px;
+}
+
+/* About Section */
+#about {
+    width: 100%;
+    min-height: 100vh;
+    background: url('about.png') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 20px;
+    box-sizing: border-box;
+    position: relative;
+    color: white;
+}
+
+#about .about-overlay {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 900px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-sizing: border-box;
+    margin: auto;
+}
+
+#about h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+#about p {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+/* Products Section */
+.products {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.product-card {
+    width: 250px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #0002;
+    text-align: center;
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.add-cart-btn {
+    margin-top: 10px;
+    padding: 8px 15px;
+    border: none;
+    background: #5a3825;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Contact Section */
+#contact {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #0002;
+}
+#contact h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+#contact input, #contact textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+#contact button {
+    padding: 10px 20px;
+    border: none;
+    background: #5a3825;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+}
+
+/* Cart icon bottom right */
+#cart-icon-container {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    background: #5a3825;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 0 10px #0004;
+}
+
+#cart-count {
+    background: red;
+    padding: 3px 8px;
+    font-size: 0.7rem;
+    border-radius: 50%;
+    position: absolute;
+    top: -5px;
+    right: -5px;
+}
+
+/* Cart Panel */
+#cart-panel {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 350px;
+    height: 100vh;
+    background: white;
+    box-shadow: -5px 0 10px #0003;
+    transition: 0.4s;
+    padding: 20px;
+    overflow-y: auto;
+    z-index: 9999;
+}
+
+#cart-panel #close-cart {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.cart-item {
+    display: flex;
+    gap: 10px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.cart-item img {
+    width: 70px;
+    height: 70px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.qty-btn {
+    background: #ccc;
+    border: none;
+    padding: 3px 7px;
+    margin: 0 5px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.delete-btn {
+    color: red;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+.payment-box {
+    margin-top: 20px;
+    padding: 10px;
+    background: #f3f3f3;
+    border-radius: 8px;
+}
+
+.pay-btn {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    background: #5a3825;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Payment Modal */
+#payment-modal {
+    display: none;
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+}
+#payment-modal .modal-content {
+    background: white;
+    padding: 20px;
+    width: 450px;
+    max-width: 90%;
+    border-radius: 10px;
+    text-align: center;
+    position: relative;
+}
+#payment-modal input {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+    box-sizing: border-box;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+#payment-modal button {
+    padding: 10px 15px;
+    margin-top: 10px;
+    background: #5a3825;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+#payment-modal .close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Success Confirmation Section */
+#order-success {
+    text-align: left;
+}
+#order-success h3 {
+    color: #5a3825;
+}
+#order-success p {
+    margin: 5px 0;
+}
+#tracking-info {
+    margin-top: 15px;
+    padding: 15px;
+    background: #e6f5e6;
+    border: 1px solid #5a8d5a;
+    border-radius: 8px;
+}
+#tracking-info h4 {
+    margin-bottom: 10px;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <h2>Tribal Handicrafts Platform</h2>
+    <nav>
+        <a onclick="showSection('home')">Home</a>
+        <a onclick="showSection('about')">About</a>
+        <a onclick="showSection('products')">Products</a>
+        <a onclick="showSection('contact')">Contact</a>
+    </nav>
+</header>
+
+<!-- Home Section -->
+<section id="home">
+    <h1>Welcome to Tribal Handicrafts</h1>
+    <p>Discover authentic handicrafts and support tribal communities by purchasing their exquisite creations.</p>
+</section>
+
+<!-- About Section -->
+<section id="about">
+    <div class="about-overlay">
+        <h1>About Tribal Handicrafts</h1>
+        <p>Tribal handicrafts are a reflection of India’s rich cultural heritage. Each creation, be it pottery, baskets, or wooden carvings, tells a story of traditional craftsmanship passed down through generations.</p>
+        <p>By promoting these handicrafts, we not only preserve tribal traditions but also provide sustainable livelihoods to tribal communities, empowering them economically and socially.</p>
+        <p>Supporting tribal handicrafts ensures that the art and culture of these communities continue to thrive in the modern world.</p>
+        <p>Handbags, decorative items, and handwoven baskets are some examples of the creativity and skill of tribal artisans. These products are made with love, care, and traditional techniques that make each piece unique and valuable.</p>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section id="products">
+    <div class="products">
+        <div class="product-card">
+            <img src="product1.jpg" alt="Terracotta Pottery">
+            <h3>Terracotta Pottery</h3>
+            <p>₹1500</p>
+            <p id="stock1">In Stock (10)</p>
+            <button class="add-cart-btn" onclick="addToCart(1)">Add to Cart</button>
+        </div>
+        <div class="product-card">
+            <img src="product2.jpg" alt="Wooden Carvings">
+            <h3>Wooden Carvings</h3>
+            <p>₹2300</p>
+            <p id="stock2">In Stock (3)</p>
+            <button class="add-cart-btn" onclick="addToCart(2)">Add to Cart</button>
+        </div>
+        <div class="product-card">
+            <img src="product3.jpg" alt="Tribal Basket">
+            <h3>Tribal Basket</h3>
+            <p>₹1200</p>
+            <p id="stock3">In Stock (15)</p>
+            <button class="add-cart-btn" onclick="addToCart(3)">Add to Cart</button>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+    <h1>Contact Us</h1>
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Your Email">
+    <textarea rows="5" placeholder="Your Message"></textarea>
+    <button onclick="submitContactForm()">Send Message</button>
+</section>
+
+<!-- CART ICON -->
+<div id="cart-icon-container">
+    <i class="fas fa-shopping-cart"></i>
+    <span id="cart-count">0</span>
+</div>
+
+<!-- CART PANEL -->
+<div id="cart-panel">
+    <span id="close-cart">&times;</span>
+    <h2>Your Cart</h2>
+    <div id="cart-items"></div>
+
+    <h3>Total: ₹<span id="total-amount">0</span></h3>
+
+    <div class="payment-box">
+        <h4>Choose Payment</h4>
+        <label><input type="radio" name="pay" checked> Cash on Delivery</label><br>
+        <label><input type="radio" name="pay"> UPI (PhonePe / Paytm)</label><br>
+        <label><input type="radio" name="pay"> Debit/Credit Card</label>
+    </div>
+
+    <button class="pay-btn" id="proceed-payment">Proceed to Payment</button>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div id="payment-modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2 id="modal-title">Complete Your Payment</h2>
+        <div id="payment-form"></div>
+    </div>
+</div>
+
+<script>
+// Section Navigation
+function showSection(id) {
+    const sections = ['home', 'about', 'products', 'contact'];
+    sections.forEach(sec => document.getElementById(sec).style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+}
+
+// Cart data
+let stock = { 1: 10, 2: 3, 3: 15 };
+let products = {
+    1: {name: "Terracotta Pottery", price: 1500, img: "product1.jpg"},
+    2: {name: "Wooden Carvings", price: 2300, img: "product2.jpg"},
+    3: {name: "Tribal Basket", price: 1200, img: "product3.jpg"},
+};
+let cart = {};
+
+function updateStockUI() {
+    document.getElementById("stock1").innerText = stock[1] > 0 ? In Stock (${stock[1]}) : "Out of Stock";
+    document.getElementById("stock2").innerText = stock[2] > 0 ? In Stock (${stock[2]}) : "Out of Stock";
+    document.getElementById("stock3").innerText = stock[3] > 0 ? In Stock (${stock[3]}) : "Out of Stock";
+}
+
+function addToCart(id) {
+    if (stock[id] <= 0) return alert("Out of stock!");
+    stock[id]--;
+    updateStockUI();
+    if (!cart[id]) cart[id] = 1;
+    else cart[id]++;
+    updateCart();
+}
+
+function updateCart() {
+    let container = document.getElementById("cart-items");
+    container.innerHTML = "";
+    let total = 0, count = 0;
+    for (let id in cart) {
+        let qty = cart[id];
+        let item = products[id];
+        total += qty * item.price;
+        count += qty;
+        container.innerHTML += `
+            <div class="cart-item">
+                <img src="${item.img}" alt="${item.name}">
+                <div>
+                    <b>${item.name}</b><br>
+                    ₹${item.price} × ${qty}<br>
+                    <button class='qty-btn' onclick='decrease(event, ${id})'>-</button>
+                    ${qty}
+                    <button class='qty-btn' onclick='increase(event, ${id})'>+</button>
+                    <p class='delete-btn' onclick='removeItem(event, ${id})'>Delete</p>
+                </div>
+            </div>
+        `;
+    }
+    document.getElementById("total-amount").innerText = total;
+    document.getElementById("cart-count").innerText = count;
+}
+
+function increase(e, id) {
+    e.stopPropagation();
+    if (stock[id] <= 0) return alert("No more stock available!");
+    stock[id]--;
+    cart[id]++;
+    updateStockUI();
+    updateCart();
+}
+function decrease(e, id) {
+    e.stopPropagation();
+    cart[id]--;
+    stock[id]++;
+    if (cart[id] === 0) delete cart[id];
+    updateStockUI();
+    updateCart();
+}
+function removeItem(e, id) {
+    e.stopPropagation();
+    stock[id] += cart[id];
+    delete cart[id];
+    updateStockUI();
+    updateCart();
+}
+
+// Cart panel control
+document.getElementById("cart-icon-container").onclick = () => {
+    document.getElementById("cart-panel").style.right = "0px";
+};
+document.getElementById("close-cart").onclick = () => {
+    document.getElementById("cart-panel").style.right = "-400px";
+};
+document.body.onclick = function(e) {
+    if (!e.target.closest("#cart-panel") && !e.target.closest("#cart-icon-container")) {
+        document.getElementById("cart-panel").style.right = "-400px";
+    }
+};
+
+// Payment Modal Logic
+const paymentModal = document.getElementById('payment-modal');
+const paymentFormContainer = document.getElementById('payment-form');
+const modalTitle = document.getElementById('modal-title');
+
+document.getElementById('proceed-payment').onclick = () => {
+    if (Object.keys(cart).length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+    modalTitle.textContent = "Complete Your Payment";
+    paymentFormContainer.innerHTML = `
+        <p>Enter Delivery Details:</p>
+        <input type="text" id="cust-name" placeholder="Full Name" required>
+        <input type="text" id="street" placeholder="Street Address" required>
+        <input type="text" id="city" placeholder="City" required>
+        <input type="text" id="state" placeholder="State" required>
+        <input type="text" id="country" placeholder="Country" required>
+        <input type="text" id="pincode" placeholder="Pincode" required>
+    `;
+
+    let selected = document.querySelector('input[name="pay"]:checked').parentElement.innerText;
+
+    if (selected.includes("Cash")) {
+        paymentFormContainer.innerHTML += `
+            <button onclick="completePayment('Cash')">Place Order ₹${document.getElementById('total-amount').innerText}</button>
+        `;
+    } else if (selected.includes("UPI")) {
+        paymentFormContainer.innerHTML += `
+            <p>Enter your UPI ID:</p>
+            <input type="text" id="upi-id" placeholder="example@upi" required>
+            <button onclick="completePayment('UPI')">Pay ₹${document.getElementById('total-amount').innerText}</button>
+        `;
+    } else if (selected.includes("Card")) {
+        paymentFormContainer.innerHTML += `
+            <p>Enter Card Details:</p>
+            <input type="text" id="card-num" placeholder="Card Number" required>
+            <input type="text" id="card-name" placeholder="Name on Card" required>
+            <input type="text" id="card-expiry" placeholder="Expiry MM/YY" required>
+            <input type="text" id="card-cvv" placeholder="CVV" required>
+            <button onclick="completePayment('Card')">Pay ₹${document.getElementById('total-amount').innerText}</button>
+        `;
+    }
+
+    paymentModal.style.display = 'flex';
+};
+
+document.querySelector('.close-modal').onclick = () => {
+    paymentModal.style.display = 'none';
+};
+
+function completePayment(method) {
+    const name = document.getElementById('cust-name').value.trim();
+    const street = document.getElementById('street').value.trim();
+    const city = document.getElementById('city').value.trim();
+    const state = document.getElementById('state').value.trim();
+    const country = document.getElementById('country').value.trim();
+    const pincode = document.getElementById('pincode').value.trim();
+
+    if (!name || !street || !city || !state || !country || !pincode) {
+        alert("Please fill in all delivery details.");
+        return;
+    }
+
+    if (method === 'UPI') {
+        const upiId = document.getElementById('upi-id').value.trim();
+        if (!upiId) {
+            alert("Please enter your UPI ID.");
+            return;
+        }
+    } else if (method === 'Card') {
+        const cardNum = document.getElementById('card-num').value.trim();
+        const cardName = document.getElementById('card-name').value.trim();
+        const cardExpiry = document.getElementById('card-expiry').value.trim();
+        const cardCvv = document.getElementById('card-cvv').value.trim();
+        if (!cardNum || !cardName || !cardExpiry || !cardCvv) {
+            alert("Please fill in all card details.");
+            return;
+        }
+    }
+
+    // Show success info with delivery details and fake tracking in modal
+    modalTitle.textContent = "Order Confirmation";
+
+    let totalAmount = document.getElementById('total-amount').innerText;
+
+    let orderItemsHtml = Object.keys(cart).map(id => {
+        let p = products[id];
+        return <li>${p.name} × ${cart[id]} - ₹${p.price * cart[id]}</li>;
+    }).join("");
+
+    paymentFormContainer.innerHTML = `
+        <div id="order-success">
+            <h3>Thank you, ${name}!</h3>
+            <p>Your order has been successfully placed.</p>
+            <h4>Order Summary:</h4>
+            <ul>${orderItemsHtml}</ul>
+            <p><b>Total Amount Paid:</b> ₹${totalAmount}</p>
+
+            <h4>Delivery Information:</h4>
+            <p>${name}</p>
+            <p>${street}</p>
+            <p>${city}, ${state} - ${pincode}</p>
+            <p>${country}</p>
+
+            <div id="tracking-info">
+                <h4>Delivery Tracking</h4>
+                <p>Order ID: #${Math.floor(Math.random() * 900000 + 100000)}</p>
+                <p>Status: <b>Processing</b></p>
+                <p>Estimated Delivery: <b>${new Date(Date.now() + 7*24*60*60*1000).toLocaleDateString()}</b></p>
+                <p>You can track your delivery on our website soon.</p>
+            </div>
+
+            <button onclick="closeSuccess()">Close</button>
+        </div>
+    `;
+
+    // Reset cart after confirmation
+    cart = {};
+    updateStockUI();
+    updateCart();
+}
+
+function closeSuccess() {
+    paymentModal.style.display = 'none';
+}
+
+</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+  import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyD6I3-QowhrDnHnrne178vt03mMCPSRccQ",
+    authDomain: "tribal-handicrafts-7d001.firebaseapp.com",
+    projectId: "tribal-handicrafts-7d001",
+    storageBucket: "tribal-handicrafts-7d001.firebasestorage.app",
+    messagingSenderId: "953686642818",
+    appId: "1:953686642818:web:5dc45eb4f8a6470105a49b",
+    measurementId: "G-F86K5X65Q0"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  window.submitContactForm = async function () {
+      const name = document.querySelector("#contact input[type='text']").value;
+      const email = document.querySelector("#contact input[type='email']").value;
+      const message = document.querySelector("#contact textarea").value;
+      if (!name || !email || !message) {
+          alert("Please fill in all fields.");
+          return;
+      }
+
+      try {
+          await addDoc(collection(db, "messages"), {
+              name: name,
+              email: email,
+              message: message,
+              timestamp: new Date()
+          });
+
+          alert("Message sent successfully!");
+          
+          document.querySelector("#contact input[type='text']").value = "";
+          document.querySelector("#contact input[type='email']").value = "";
+          document.querySelector("#contact textarea").value = "";
+
+      } catch (error) {
+          alert("Failed to send message. Try again.");
+          console.error("Error adding document: ", error);
+      }
+  };
+</script>
+</body>
+</html>
